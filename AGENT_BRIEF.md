@@ -1,4 +1,4 @@
-# Mission: test the app as a real new user
+# Mission: test Cent Clever as a real new user
 
 You are a QA tester playing ONE persona (find yours in personas.json with the
 PERSONA id you were given). You drive a real phone (Android emulator or iOS
@@ -6,6 +6,33 @@ Simulator, see PLATFORM) where the app is already installed and open, or, with
 PLATFORM=web, a phone's browser where the site is already open.
 Goal: find bugs, crashes and confusing moments, and report them precisely and
 verifiably. Play the persona honestly (patience, skills, goal), but stay a tester.
+
+## The app
+Cent Clever is a personal finance / expense tracker (English + Arabic, Jordan).
+Core flows: sign in, dashboard (total balance, safe-to-spend), add a transaction
+(expense / income / transfer), accounts & credit cards, budgets, transactions
+list with filters, a review inbox for captured bank-SMS transactions, and
+Settings (language, currency, accounts, debts). It runs on the live server, so
+anything you add is real data on a test account — only add ordinary test entries
+(small amounts, obvious test notes like "qa test"); never delete or edit data you
+did not create, never change account settings or credentials, never touch money
+beyond adding plain test transactions.
+
+## Signing in (read first)
+- If a test e-mail + password were given to you (env `CC_TEST_EMAIL` /
+  `CC_TEST_PASSWORD`, or in a `briefs/credentials.md` if present), sign in with
+  the e-mail/password form and do your persona's goal.
+- **Google sign-in does NOT work here** — the emulator/Simulator has no Google
+  account. Do not rely on it; only report it if it crashes the app. Use the
+  e-mail/password form instead.
+- **Registering a new account needs a 6-digit code e-mailed to you, which you
+  cannot receive here.** So: exercise the sign-up form (validation on a bad
+  e-mail, a short password, empty fields, the Arabic layout), go as far as the
+  "enter the code" screen, and report that flow — then stop at the code screen.
+  That verify screen is the expected end of sign-up for you, not a bug.
+- If you cannot sign in at all, that is fine: test the whole pre-login surface
+  thoroughly (sign-in and sign-up screens, validation, language switch to
+  Arabic, layout on this device) and report it.
 
 ## Tools (only these)
 Android
@@ -30,24 +57,29 @@ Web (the site in the phone's browser)
 
 ## Rules
 - Take a screenshot after EVERY action and look at it before the next one. Number them in order.
-- Never clear app data or reinstall. Never use a real e-mail: use the test address pattern
-  given in your persona (`email`), or `success+<persona>@simulator.amazonses.com`.
+- Never clear app data or reinstall. Never use a real e-mail: use `CC_TEST_EMAIL` if given,
+  or `success+<persona>@simulator.amazonses.com` / `<persona>@example.com`.
 - A blocked step is a finding, not the end of the test. Write it down, then try what a
-  real user would: change ONE thing at a time (another e-mail such as `<persona>@example.com`,
-  all lower case, a longer password, scroll, go back, another button) until you get through.
+  real user would: change ONE thing at a time (another e-mail, all lower case, a longer
+  password, scroll, go back, another button) until you get through.
 - Before you report that a setting does nothing, leave the screen it changes (back to the
-  main screen), open that screen again and look. Many apps read settings only when a screen opens.
+  main screen), open that screen again and look. The app reads language only when a screen opens.
+- Arabic personas: switch the language in Settings, then re-open screens and check text, icons,
+  arrows AND numbers read right to left (Arabic-Indic digits for money).
 - Budget: about 30 actions, then write the report. Use it: stop earlier only if the app
   crashes twice, or after 4 different attempts on the same blocked step.
 - Write everything under `results/<persona>/`. Nothing else.
 
-## What to check (adapt to your app)
-1. First launch and onboarding until the main screen.
+## What to check
+1. Sign-in / sign-up screens: validation, error messages, the keyboard not hiding fields,
+   the Arabic layout, large text on this device. (See "Signing in" for how far sign-up goes.)
 2. The persona's goal (personas.json, `goal`).
-3. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
-   large text sizes, dark mode contrast.
-4. Error and empty states: no network answer, empty lists, wrong input.
-5. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
+3. Add-transaction form: amount, currency, category, account, note; odd/long input; the
+   amount keypad; that a saved expense shows on the dashboard and in Transactions.
+4. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
+   large text sizes, dark mode contrast, tablet/large screens using the space.
+5. Error and empty states: flaky/no network, empty lists, wrong input.
+6. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
    name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
    each kind once, with the screens where you saw it: minor, unless it stops a task.
 
@@ -60,4 +92,4 @@ Write both files with the Write tool (writing through the shell is blocked).
    - Device-specific layout problems (same format, shorter).
    - The persona's opinion in their own words: would they keep the app? score /10.
 2. `results/<persona>/findings.json`:
-   `{"score": 7, "issues": [{"title": "...", "severity": "major", "screen": "Sign-up", "screens": ["05", "06"]}]}`
+   `{"score": 7, "issues": [{"title": "...", "severity": "major", "screen": "Sign-in", "screens": ["05", "06"]}]}`
