@@ -336,6 +336,8 @@ jobs:
           NETWORK: ${{ matrix.network }}
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}
+          CC_TEST_EMAIL: ${{ matrix.persona }}.qa@example.com   # seeded, verified prod test account
+          CC_TEST_PASSWORD: ${{ secrets.CC_TEST_PASSWORD }}
           APP_ID: ${{ inputs.app_id }}
           BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
           MODEL: ${{ inputs.model }}
@@ -458,6 +460,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PERSONA: ${{ matrix.persona }}
           TEXT_SIZE: ${{ matrix.text_size }}
+          CC_TEST_EMAIL: ${{ matrix.persona }}.qa@example.com   # seeded, verified prod test account
+          CC_TEST_PASSWORD: ${{ secrets.CC_TEST_PASSWORD }}
           THEME: ${{ matrix.theme }}
           INCREASE_CONTRAST: ${{ matrix.increase_contrast }}
           REDUCE_MOTION: ${{ matrix.reduce_motion }}

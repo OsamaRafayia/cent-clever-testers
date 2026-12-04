@@ -19,9 +19,12 @@ did not create, never change account settings or credentials, never touch money
 beyond adding plain test transactions.
 
 ## Signing in (read first)
-- If a test e-mail + password were given to you (env `CC_TEST_EMAIL` /
-  `CC_TEST_PASSWORD`, or in a `briefs/credentials.md` if present), sign in with
-  the e-mail/password form and do your persona's goal.
+- You have a test account: e-mail in env `CC_TEST_EMAIL`, password in env
+  `CC_TEST_PASSWORD` (run `printf '%s' "$CC_TEST_EMAIL"` and `printf '%s' "$CC_TEST_PASSWORD"`
+  to read them). Sign in with the e-mail/password form, then do your persona's goal.
+- After signing in the account is fresh: you will likely go through a short
+  onboarding (create your first account/wallet, maybe a budget) before the
+  dashboard. Do it — it is part of the test — then continue to your goal.
 - **Google sign-in does NOT work here** — the emulator/Simulator has no Google
   account. Do not rely on it; only report it if it crashes the app. Use the
   e-mail/password form instead.
