@@ -166,6 +166,9 @@ case "${MAP:-none}" in
     ECR_ACTION_LOG="$PWD/results/$PERSONA/actions.tsv"
     export ECR_ACTION_LOG
     : > "$ECR_ACTION_LOG"
+    # Test-account credentials: the agent's Bash is limited to the device tools (no printf/echo),
+    # so env vars are unreadable. Hand them over as a file the agent may Read (results/** is allowed).
+    [ -n "${CC_TEST_EMAIL:-}" ] && printf 'email: %s\npassword: %s\n' "$CC_TEST_EMAIL" "${CC_TEST_PASSWORD:-}" > "results/$PERSONA/account.txt"
     PATH="$PWD/scripts/android/shim:$PATH" claude -p "Read $BRIEF and personas.json, then do the mission until the final report. PERSONA=$PERSONA PLATFORM=android APP_ID=$APP_ID. $SETTINGS Report anything that does not fit this screen (cut text, off-screen buttons, broken layout)." \
       --model "${MODEL:-sonnet}" --max-turns 400 --output-format json --tools "$AGENT_TOOLS" --allowedTools "$ALLOWED" \
       > results/agent-output.json 2> results/agent-errors.txt

@@ -19,9 +19,11 @@ did not create, never change account settings or credentials, never touch money
 beyond adding plain test transactions.
 
 ## Signing in (read first)
-- You have a test account: e-mail in env `CC_TEST_EMAIL`, password in env
-  `CC_TEST_PASSWORD` (run `printf '%s' "$CC_TEST_EMAIL"` and `printf '%s' "$CC_TEST_PASSWORD"`
-  to read them). Sign in with the e-mail/password form, then do your persona's goal.
+- You have a test account. Read the file `results/<persona>/account.txt` with the
+  Read tool (NOT the shell — your Bash is limited to the device tools): it has two
+  lines, `email: ...` and `password: ...`. Sign in with the e-mail/password form,
+  then do your persona's goal. (If that file is missing, fall back to the pre-login
+  testing described at the end of this section.)
 - After signing in the account is fresh: you will likely go through a short
   onboarding (create your first account/wallet, maybe a budget) before the
   dashboard. Do it — it is part of the test — then continue to your goal.
